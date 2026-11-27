@@ -1,0 +1,23 @@
+import randoom
+damage = 0
+answer = "да"
+while answer == "да":
+    a = randoom.randint(1, 20)
+    b = randoom.randint(1, 20)
+    print("Первый кубик:", a)
+    print("Второй кубик:", b)
+    s = a + b
+    if a == 20 and b == 20:
+        print("Кристический успех! Дракон повержен!")
+    elif a == 1 and b == 1:
+        print("Критический провал! Вы падаете в ловушку!")
+    elif s == 40 and s == 3:
+        print("Легендарный бросок!")
+    else:
+        print("Обычный ход!")
+        print("Урон:", s * 2)
+        damage = damage + s * 2
+    print("Общий урон:", damage)
+    answer = input("Бросить ещё? (да/нет): ")
+print("Игра окончена!")
+print("Итоговый урон:", damage)
