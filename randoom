@@ -1,23 +1,34 @@
-import randoom
-damage = 0
-answer = "да"
-while answer == "да":
-    a = randoom.randint(1, 20)
-    b = randoom.randint(1, 20)
-    print("Первый кубик:", a)
-    print("Второй кубик:", b)
-    s = a + b
-    if a == 20 and b == 20:
-        print("Кристический успех! Дракон повержен!")
-    elif a == 1 and b == 1:
-        print("Критический провал! Вы падаете в ловушку!")
-    elif s == 40 and s == 3:
-        print("Легендарный бросок!")
+import random 
+total_damage = 0 
+crit_count = 0
+
+
+print("Добро пожаловать в Dungeons & Dragons")
+while True:
+    dice1 = random.randint(1, 20)
+    dice2 = random.randint(1, 20)
+    total_damage += 1
+
+
+    print(f"Ход {total_damage}: выпало {dice1} и {dice2} (сумма {dice1 + dice2})")
+
+
+    if dice1 == dice2:
+        if dice1 == 20:
+            crit_count +1
+            print("Критический успех! Дракон повержен!")
+        elif dice1 == 1:
+            crit_count += 1 
+            print("Критический провал! Вы падаете в ловушку")
+        else:
+            damage = (dice1 + dice2) * 2
+            print(f"Обычный ход ! Итог: {damage}")
+    elif dice1 + dice2 == 40  or dice1 + dice2 == 3:
+        print("Легиндарный бросок!!!")
     else:
-        print("Обычный ход!")
-        print("Урон:", s * 2)
-        damage = damage + s * 2
-    print("Общий урон:", damage)
-    answer = input("Бросить ещё? (да/нет): ")
-print("Игра окончена!")
-print("Итоговый урон:", damage)
+        damage = (dice1 + dice2) * 2
+        print(f"Обычный ход ! Итог: {damage}")
+        answer = input("Бросить еще ? (да/нет):  ")
+        if answer != "да":
+            break
+print(f"Игра окончена!! Всего бросили: {total_damage}, Критических событий: {crit_count}")
